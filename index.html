@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>울산대학교 행정개선 AI 해커톤 시제품 바로가기</title>
-<meta name="claude:search" content="해커톤에서 9개 조가 만든 서비스를 한곳에서 여는 바로가기 사이트의 공지용 미리보기. 여는 날과 일정을 알리고, 조별 예시 화면 카드를 누르면 사용 순서가 열린다. 지금과 연 뒤의 모습을 바꿔 볼 수 있다. 흰 바탕에 학교 초록을 쓴 카드로 된 서비스 모음, 포털, 런처 화면이다.">
+<meta name="claude:search" content="해커톤에서 9개 조가 만든 서비스를 한곳에서 여는 바로가기 사이트의 공지용 미리보기. 여는 날과 일정을 알리고, 조별 예시 화면 카드를 누르면 사용 순서가 열린다. 흰 바탕에 학교 초록을 쓴 카드로 된 서비스 모음, 포털, 런처 화면이다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
@@ -121,7 +121,7 @@ dialog{border-radius:0;padding:20px 20px 0}.acts{margin:24px -20px 0;padding:12p
 {const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}),n=day<'2027-01-04'?0:day<'2027-01-28'?1:2;document.querySelectorAll('.days li')[n].setAttribute('aria-current','step')}
 </script></div></header>
 <main class="in">
-<div class="bar"><h2>서비스 미리보기</h2><div class="seg" role="group" aria-label="보는 시점"><button id="m-after" aria-pressed="true">열린 뒤 모습(예시)</button><button id="m-now" aria-pressed="false">지금</button></div></div>
+<div class="bar"><h2>조별 서비스</h2></div>
 <p id="say" role="status"></p>
 <div id="grid"></div>
 <section><h2>이용 안내</h2><div class="two">
@@ -147,7 +147,7 @@ const MAKERS={"1": ["마재경", "김성주", "손민지"], "2": ["강문모", "
 const COLOR=Object.fromEntries(SERVICES.map(s=>[s.no,'#006B3C']));
 const STEPS=[["할 일을 적으면 AI가 협조 요청서를 만듭니다", "부서를 골라 요청서를 보냅니다", "부서별 진행률을 확인합니다"], ["도면에서 빈 공간을 고릅니다", "날짜와 시간을 넣어 신청합니다", "담당자의 승인 결과를 확인합니다"], ["관심 분야를 고릅니다", "새 공지가 올라오면 알림을 받습니다", "마감 전에 한 번 더 알림을 받습니다"], ["학생, 교원, 직원 중 하나를 고릅니다", "달력에서 주요 일정을 봅니다", "마감이 다가온 일정을 확인합니다"], ["찾아온 목적을 말하거나 적습니다", "AI가 알맞은 장소를 찾습니다", "안내를 따라 호실 문 앞까지 갑니다"], ["입사, 재직, 퇴직 중 하나를 고릅니다", "필요한 절차와 서류를 확인합니다", "궁금한 점을 묻고 답을 받습니다"], ["채팅창에 궁금한 점을 적습니다", "책 위치와 이용 안내를 받습니다", "대출 연장과 책 추천을 받습니다"], ["신고할 과목과 사유를 적습니다", "AI가 작성한 신고서를 확인해 제출합니다", "처리 현황을 확인합니다"], ["심사할 제안서를 엽니다", "평가 항목마다 점수를 넣습니다", "모인 점수를 보고 자료로 받습니다"]];
 SERVICES.forEach(s=>{if(s.steps)STEPS[s.no-1]=s.steps});{
-const $=i=>document.getElementById(i),e=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),d=$('dlg');let after=true,seen=null;const liked=new Set((()=>{try{return JSON.parse(localStorage.getItem('liked'))||[]}catch{return[]}})());
+const $=i=>document.getElementById(i),e=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),d=$('dlg');const liked=new Set((()=>{try{return JSON.parse(localStorage.getItem('liked'))||[]}catch{return[]}})());
 const h=t=>`<span class="h">${t}</span>`,pb=(a,w,t)=>`<span class="pb"><span>${a}</span><i style="--w:${w}%"></i><span>${t}</span></span>`,bub=(t,m)=>`<span class="bub${m?' me':''}">${t}</span>`,li=t=>`<span class="li">${t}</span>`;
 const SCR={
 1:h('행사 준비 협조 요청')+pb('가 부서',100,'완료')+pb('나 부서',60,'60%')+pb('다 부서',20,'20%'),
@@ -160,12 +160,11 @@ const SCR={
 8:h('결석 신고 처리 현황')+li('1단계 신고서 작성 · 완료')+li('2단계 담당자 확인 · 진행 중')+li('3단계 결재 · 대기'),
 9:h('제안 평가')+pb('제안 가',88,'88점')+pb('제안 나',76,'76점')+pb('제안 다',64,'64점')};
 const pic=(s,b)=>`<span class="pic${b?' big':''}" style="--c:${COLOR[s.no]};background:${COLOR[s.no]}"><span class="scr">${SCR[s.no]}</span></span>`;
-const st=s=>s.url?`<span class="st try" style="--c:${COLOR[s.no]}">${e(s.status)}</span>`:after?'<span class="st on">사용 가능(예시)</span>':`<span class="st">${e(s.status)}</span>`;
-const draw=()=>{$('grid').className=after?'':'now';$('m-after').setAttribute('aria-pressed',after);$('m-now').setAttribute('aria-pressed',!after);
-$('say').textContent=after?'열린 뒤의 모습을 보여 드리는 예시입니다. 실제 화면과 여는 순서는 조마다 다를 수 있습니다.'+(MQ.matches||matchMedia('(hover:none)').matches?'':' 카드에 마우스를 올리면 사용 순서대로 움직입니다.'):'지금은 '+SERVICES.filter(s=>s.url).length+'개 서비스를 먼저 써 볼 수 있습니다. 나머지는 준비 중입니다.';
+const st=s=>s.url?`<span class="st try">${e(s.status)}</span>`:'<span class="st">준비 중</span>';
+const draw=()=>{const still=MQ.matches||matchMedia('(hover:none)').matches,n=SERVICES.filter(s=>s.url).length;
+$('say').textContent=(n?`「시험 중」인 ${n}개 서비스는 지금 써 볼 수 있습니다. `:'')+'준비 중인 카드에는 이해를 돕는 예시 화면을 넣었습니다.'+(still?'':' 카드에 마우스를 올리면 사용 순서대로 움직입니다.');
 $('grid').innerHTML=SERVICES.map(s=>`<div class="cell"><button class="card${s.url?" live":""}${s.shot?" has":""}" id="chip-${s.no}" data-n="${s.no}" style="--c:${COLOR[s.no]}">${s.shot?`<span class="pic" style="background:${COLOR[s.no]}"><span class="scr sh"><img src="${s.shot}" alt=""></span></span>`:pic(s)}<span class="txt"><span class="row"><span>${s.no}조 ${e(s.team)}</span>${st(s)}</span><b>${e(s.name)}</b><span class="l">${e(s.line)}</span><span class="mk"><i>만든 사람</i>${e(MAKERS[s.no].join(", "))}</span><span class="how"><b>사용 순서(예시)</b>${STEPS[s.no-1].map((x,i)=>`<span>${i+1}. ${e(x)}</span>`).join("")}<b>대상</b><span>${e(s.who||"정해지면 알려 드립니다")}</span></span><span class="go">${s.url?"눌러서 체험하기":"눌러서 자세히 보기"}</span></span></button><button class="like" data-like="${s.no}" aria-pressed="${liked.has(s.no)}" aria-label="${s.no}조 좋아요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.4c0 6.3-8.5 11.2-8.5 11.2z"/></svg>좋아요</button></div>`).join('');
-if(seen)seen.disconnect();if(!after)return;const cards=document.querySelectorAll('.card');
-if(MQ.matches||matchMedia('(hover:none)').matches)return;
+const cards=document.querySelectorAll('.card');if(still)return;
 cards.forEach(c=>{c.onmouseenter=()=>c.classList.add('play');c.onmouseleave=c.onblur=()=>c.classList.remove('play');c.onfocus=()=>{if(c.matches(':focus-visible'))c.classList.add('play')}})};
 const show=n=>{const s=SERVICES.find(x=>x.no===n);if(!s)return;d.style.setProperty('--c',COLOR[n]);
 d.innerHTML=`<div class="row"><span>${s.no}조 ${e(s.team)}</span>${st(s)}</div><h2 id="dt">${e(s.name)}</h2><p>${e(s.line)}</p><div style="margin-top:14px">${s.shot?`<img class="shot" src="${s.shot}" alt="${e(s.name)} 시험 화면">`:pic(s,1)}</div><p class="small" style="margin-top:6px">${s.shot?'조에서 만들고 있는 화면입니다(12. 30. 기준). 앞으로 바뀔 수 있습니다.':'이해를 돕는 예시 화면입니다. 실제 화면과 다를 수 있습니다.'}</p><h3>사용 순서${s.url?'':'(예시)'}</h3><ol>${STEPS[n-1].map(x=>`<li>${e(x)}</li>`).join('')}</ol>${s.note?`<p class="note">${e(s.note)}</p>`:''}<dl class="meta"><dt>만든 사람</dt><dd>${e(MAKERS[n].join(', '))}</dd><dt>대상</dt><dd>${e(s.who||'정해지면 알려 드립니다')}</dd><dt>문의처</dt><dd>${e(s.contact||'정해지면 알려 드립니다')}</dd></dl><div class="acts">${s.url?`<a class="btn" id="open" href="${s.url}" target="_blank" rel="noopener">체험하기</a>`:'<button class="btn" id="open" disabled>준비 중</button>'}<button class="btn g" id="x">닫기</button></div>`;
@@ -174,7 +173,6 @@ const route=()=>{const m=/^#team-(\d)$/.exec(location.hash);m?show(+m[1]):d.open
 $('grid').onclick=ev=>{const k=ev.target.closest('.like');if(k){const n=+k.dataset.like;liked.has(n)?liked.delete(n):liked.add(n);k.setAttribute('aria-pressed',liked.has(n));try{localStorage.setItem('liked',JSON.stringify([...liked]))}catch{}return}const b=ev.target.closest('.card');if(b)location.hash='team-'+b.dataset.n};
 d.addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
 d.onclick=ev=>{if(ev.target===d)d.close()};
-$('m-after').onclick=()=>{after=true;draw()};$('m-now').onclick=()=>{after=false;draw()};
 addEventListener('hashchange',route);draw();route();window.redraw=draw;
 /* 조별 카드 내용은 구글 시트에서 읽는다. 못 읽으면 위에 적힌 내용을 그대로 쓴다. */
 const SHEET='https://docs.google.com/spreadsheets/d/1948DmhRWRNqZ6N5HgXxhSWK1fZP5Ga_s0dAgi0R-jh4/gviz/tq?tqx=out:csv&headers=1&gid=1575746837';
