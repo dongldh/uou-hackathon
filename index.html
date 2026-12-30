@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>UOU 해커톤 서비스 바로가기</title>
+<meta name="claude:search" content="해커톤에서 9개 조가 만든 서비스를 한곳에서 여는 바로가기 사이트의 공지용 미리보기. 여는 날과 일정을 알리고, 조별 예시 화면 카드를 누르면 사용 순서가 열린다. 지금과 연 뒤의 모습을 바꿔 볼 수 있다. 진한 회색 머리와 조별 색 카드로 된 서비스 모음, 포털, 런처 화면이다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1d20);--ink:light-dark(#2a2c30,#f3f3f3);--sub:light-dark(#5a5d63,#b6bac0);--line:light-dark(#dcdee1,#43474d);--soft:light-dark(#f3f3f4,#26292d);--deep:#3c3f44}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding:0 20px}p{margin:0}
+header{background:var(--deep);color:#fff;padding:44px 0 34px}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
+header .lead{font-size:clamp(17px,2.2vw,21px);color:#e4e6e9;max-width:34em}
+.days{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.days li{border-top:3px solid #8b9098;padding-top:10px;color:#d5d8dc;font-size:15px}.days li:first-child{border-color:#fff}
+.days b{display:block;font-size:20px;color:#fff;line-height:1.35}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:28px 0 18px}
+h2{font-size:26px;letter-spacing:-.015em;line-height:1.25;margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft)}
+.seg button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--sub);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+#say{color:var(--sub);font-size:15px;margin-bottom:18px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--ink)}
+.pic{display:block;padding:16px 16px 0;height:196px;overflow:hidden}
+.txt{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px;flex:1}.txt b{font-size:18px;line-height:1.35}
+.l{color:var(--sub);font-size:15px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;color:var(--sub)}
+.st{flex:none;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:13px}
+.st.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.now .pic{filter:grayscale(1);opacity:.45}
+.how{display:block;border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:15px;line-height:1.5}.how>span{display:block;padding:2px 0 2px 1.2em;text-indent:-1.2em}.txt .how b{display:block;font-size:14px}.how b~b{margin-top:8px}.how b~b+span{padding-left:0;text-indent:0}
+/* 예시 화면 */
+.scr{display:block;background:#fff;color:#2a2c30;border-radius:10px 10px 0 0;padding:12px 14px;height:100%;font-size:13px;line-height:1.45;overflow:hidden}
+.scr>span{display:block}.scr .h{font-weight:700;margin-bottom:7px}
+.pb{display:grid!important;grid-template-columns:4.2em 1fr 2.6em;gap:8px;align-items:center;margin:6px 0}
+.pb i{height:9px;border-radius:9px;background:#e6e7e9;overflow:hidden}.pb i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-right:2px solid #2a2c30}
+.bub{width:fit-content;max-width:88%;padding:6px 11px;border-radius:12px;background:#eeeff1;margin:5px 0}.bub.me{margin-left:auto;background:var(--c)}
+.cal{display:grid!important;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal i{font-style:normal;border-radius:5px;background:#f1f2f3;padding:1px 0}.cal i.m{background:var(--c);font-weight:700}
+.tabs{display:flex!important;gap:6px;margin-bottom:8px}.tabs i{font-style:normal;padding:2px 12px;border-radius:99px;background:#eeeff1}.tabs .m{background:var(--c);font-weight:700}
+.li{border-bottom:1px solid #e4e5e7;padding:4px 0}
+.scr svg{display:block;width:100%;height:108px}
+.big .scr{border-radius:10px;height:auto;min-height:156px;font-size:15px}.big.pic{height:auto;padding:18px;border-radius:12px}
+.big .scr svg{height:170px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.box{background:var(--soft);border-radius:14px;padding:22px}
+section{padding-top:52px}h3{font-size:19px;margin:0 0 10px}
+.box ol,.box ul{margin:0;padding-left:1.3em}.box li{padding:3px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--deep);background:var(--deep);color:#fff;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border-color:var(--line)}.btn[disabled]{opacity:.55;cursor:default}
+.small{font-size:14px;color:var(--sub)}
+:focus-visible{outline:3px solid #6f9fc4;outline-offset:2px}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(640px,calc(100vw - 28px));max-height:90vh;padding:22px;overflow:auto}dialog::backdrop{background:#000a}
+dialog h2{margin:4px 0 6px}dialog h3{margin:18px 0 6px;font-size:17px}dialog ol{margin:0;padding-left:1.3em}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);margin:16px 0 0;border-top:1px solid var(--line)}.meta dt,.meta dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.meta dt{font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#go{margin-top:10px}
+footer{padding:44px 0;color:var(--sub);font-size:14px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#grid,.two,.days{grid-template-columns:minmax(0,1fr)}.days{gap:12px}.seg{width:100%}.seg button{flex:1;padding:0 8px}header{padding:30px 0 26px}}
+</style></head><body>
+<header><div class="in"><h1>해커톤 서비스 바로가기</h1>
+<p class="lead">UOU 행정개선 AI 해커톤에서 9개 조가 만든 서비스를 한곳에서 엽니다. 1. 4.(월)부터 차례로 열 예정입니다.</p>
+<ol class="days"><li><b>1. 4.(월)</b>준비된 서비스부터 열기(예정)</li><li><b>1. 4.(월) ~ 1. 27.(수)</b>시험 운영, 의견 받기</li><li><b>1. 29.(금)</b>운영 결과 공유와 시상</li></ol></div></header>
+<main class="in">
+<div class="bar"><h2>서비스 미리보기</h2><div class="seg" role="group" aria-label="보는 시점"><button id="m-after" aria-pressed="true">열린 뒤 모습(예시)</button><button id="m-now" aria-pressed="false">지금</button></div></div>
+<p id="say" role="status"></p>
+<div id="grid"></div>
+<section><h2>이용 안내</h2><div class="two">
+<div class="box"><h3>쓰시는 분</h3><ol><li>카드를 누르면 예시 화면을 크게 봅니다.</li><li>「서비스 열기」를 누르면 해당 조의 서비스로 이동합니다.</li><li>불편한 점은 설명 화면에 적힌 문의처로 알려 주세요.</li></ol></div>
+<div class="box"><h3>개인정보</h3><ul><li>로그인하지 않고 볼 수 있습니다.</li><li>날짜와 시각, 조, 기기 종류, 들어온 곳만 기록합니다.</li><li>이름, 사번, IP는 저장하지 않습니다.</li><li>「시험 중」인 서비스에는 실제 개인정보를 넣지 마세요.</li></ul></div></div></section>
+<footer>울산대학교 총무인사팀</footer></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+const SERVICES = [
+  { no: 1, team: "용장약졸", name: "행정응원 플랫폼", line: "여러 부서의 협조가 필요한 일을 AI가 요청서로 만들어 보내고, 부서별 진행률을 보여 줍니다.", who: "교직원" },
+  { no: 2, team: "울대냥이", name: "시설통합관리시스템(대관관리)", line: "도면을 보고 대관을 신청하고, 담당자가 한곳에서 관리합니다.", who: "학생, 교직원, 외부 기관" },
+  { no: 3, team: "놓치지마UOU", name: "학생 개인비서 알림 챗봇", line: "학생이 고른 분야의 공지와 마감 일정을 알려 줍니다.", who: "학생" },
+  { no: 4, team: "놓치마정신줄(스케쥴)", name: "대학일정 보기", line: "학생, 교원, 직원별로 대학의 주요 일정을 한눈에 봅니다.", who: "학생, 교원, 직원" },
+  { no: 5, team: "", name: "UOU 모두의 길", line: "목적을 말하면 AI가 장소를 찾아 호실 문 앞까지 안내합니다.", who: "" },
+  { no: 6, team: "U-Care(유케어)", name: "교직원 전주기 맞춤형 행정지원", line: "입사부터 퇴직까지 필요한 인사·복무·복지 정보와 행정절차를 안내합니다.", who: "교직원" },
+  { no: 7, team: "오픈북", name: "도서관 AI 챗봇", line: "채팅으로 이용 안내, 책 검색과 위치 찾기, 대출 연장, 맞춤 추천을 받습니다.", who: "도서관 이용자" },
+  { no: 8, team: "종이비행기", name: "결석·결시 신고서 온라인화", line: "웹과 앱으로 결석·결시를 신고하고 처리 현황을 확인합니다.", who: "학생" },
+  { no: 9, team: "심사ONE", name: "제안평가관리", line: "심사하는 사람이 접속해 자료를 열람하고 평가합니다.", who: "심사하는 사람" }
+].map(s => ({ status: "준비 중", url: "", how: "", shot: "", contact: "", ...s }));
+const COLOR={"1": "#F7DC5A", "2": "#3FDDA6", "3": "#5BB4F5", "4": "#FF8A70", "5": "#BFA0FF", "6": "#A8E05F", "7": "#FF9CCB", "8": "#6FE3F0", "9": "#CFA173"};
+const STEPS=[["할 일을 적으면 AI가 협조 요청서를 만듭니다", "부서를 골라 요청서를 보냅니다", "부서별 진행률을 확인합니다"], ["도면에서 빈 공간을 고릅니다", "날짜와 시간을 넣어 신청합니다", "담당자의 승인 결과를 확인합니다"], ["관심 분야를 고릅니다", "새 공지가 올라오면 알림을 받습니다", "마감 전에 한 번 더 알림을 받습니다"], ["학생, 교원, 직원 중 하나를 고릅니다", "달력에서 주요 일정을 봅니다", "마감이 다가온 일정을 확인합니다"], ["찾아온 목적을 말하거나 적습니다", "AI가 알맞은 장소를 찾습니다", "안내를 따라 호실 문 앞까지 갑니다"], ["입사, 재직, 퇴직 중 하나를 고릅니다", "필요한 절차와 서류를 확인합니다", "궁금한 점을 묻고 답을 받습니다"], ["채팅창에 궁금한 점을 적습니다", "책 위치와 이용 안내를 받습니다", "대출 연장과 책 추천을 받습니다"], ["신고할 과목과 사유를 적습니다", "AI가 작성한 신고서를 확인해 제출합니다", "처리 현황을 확인합니다"], ["심사할 제안서를 엽니다", "평가 항목마다 점수를 넣습니다", "모인 점수를 보고 자료로 받습니다"]];
+{
+const $=i=>document.getElementById(i),e=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),d=$('dlg');let after=true;
+const h=t=>`<span class="h">${t}</span>`,pb=(a,w,t)=>`<span class="pb"><span>${a}</span><i style="--w:${w}%"></i><span>${t}</span></span>`,bub=(t,m)=>`<span class="bub${m?' me':''}">${t}</span>`,li=t=>`<span class="li">${t}</span>`;
+const SCR={
+1:h('행사 준비 협조 요청')+pb('가 부서',100,'완료')+pb('나 부서',60,'60%')+pb('다 부서',20,'20%'),
+2:h('1층 도면에서 고르기')+'<svg viewBox="0 0 280 108" aria-hidden="true"><g fill="#f1f2f3" stroke="#8b9098"><path d="M2 2h84v46H2zM92 2h84v46H92zM182 2h96v46h-96zM2 62h130v44H2z"/></g><path d="M138 62h140v44H138z" fill="var(--c)" stroke="#2a2c30" stroke-width="2"/><g font-size="13" fill="#2a2c30" text-anchor="middle"><text x="44" y="30">사용 중</text><text x="134" y="30">사용 중</text><text x="230" y="30">비어 있음</text><text x="67" y="89">비어 있음</text><text x="208" y="89" font-weight="700">선택함</text></g></svg>',
+3:h('오늘의 알림')+bub('관심 분야에 새 장학 공지가 올라왔습니다')+bub('신청 마감이 3일 남았습니다')+bub('공지 보여 줘',1),
+4:h('이번 달 주요 일정')+'<span class="cal">'+Array.from({length:28},(_,i)=>`<i${[4,11,12,20].includes(i)?' class="m"':''}>${i+1}</i>`).join('')+'</span>',
+5:h('증명서를 떼러 왔어요')+'<svg viewBox="0 0 280 108" aria-hidden="true"><path d="M10 14h70v34H10zM10 66h70v34H10zM118 14h64v34h-64zM214 60h56v40h-56z" fill="#eeeff1"/><path d="M98 104V57h100v23h14" fill="none" stroke="#2a2c30" stroke-width="9" stroke-linejoin="round"/><path d="M98 104V57h100v23h14" fill="none" stroke="var(--c)" stroke-width="5" stroke-linejoin="round"/><circle cx="98" cy="101" r="6" fill="#2a2c30"/><text x="242" y="85" font-size="13" text-anchor="middle" font-weight="700" fill="#2a2c30">도착</text></svg>',
+6:'<span class="tabs"><i class="m">입사</i><i>재직</i><i>퇴직</i></span>'+li('제출할 서류 확인')+li('4대보험 가입 안내')+li('복지 제도 살펴보기'),
+7:h('도서관 챗봇')+bub('이 책 어디에 있어요?',1)+bub('책이 있는 층과 서가를 알려 드릴게요')+bub('대출 연장도 할래요',1),
+8:h('결석 신고 처리 현황')+li('1단계 신고서 작성 · 완료')+li('2단계 담당자 확인 · 진행 중')+li('3단계 결재 · 대기'),
+9:h('제안 평가')+pb('제안 가',88,'88점')+pb('제안 나',76,'76점')+pb('제안 다',64,'64점')};
+const pic=(s,b)=>`<span class="pic${b?' big':''}" style="--c:${COLOR[s.no]};background:${COLOR[s.no]}"><span class="scr">${SCR[s.no]}</span></span>`;
+const st=s=>after?'<span class="st on">사용 가능(예시)</span>':`<span class="st">${e(s.status)}</span>`;
+const draw=()=>{$('grid').className=after?'':'now';$('m-after').setAttribute('aria-pressed',after);$('m-now').setAttribute('aria-pressed',!after);
+$('say').textContent=after?'열린 뒤의 모습을 보여 드리는 예시입니다. 실제 화면과 여는 순서는 조마다 다를 수 있습니다.':'지금은 9개 서비스 모두 준비 중입니다. 준비를 마친 서비스부터 상태를 바꿉니다.';
+$('grid').innerHTML=SERVICES.map(s=>`<button class="card" id="chip-${s.no}" data-n="${s.no}">${pic(s)}<span class="txt"><span class="row"><span>${s.no}조 ${e(s.team)}</span>${st(s)}</span><b>${e(s.name)}</b><span class="l">${e(s.line)}</span><span class="how"><b>사용 순서(예시)</b>${STEPS[s.no-1].map((x,i)=>`<span>${i+1}. ${e(x)}</span>`).join("")}<b>대상</b><span>${e(s.who||"정해지면 알려 드립니다")}</span></span></span></button>`).join('')};
+const show=n=>{const s=SERVICES.find(x=>x.no===n);if(!s)return;
+d.innerHTML=`<div class="row"><span>${s.no}조 ${e(s.team)}</span>${st(s)}</div><h2 id="dt">${e(s.name)}</h2><p>${e(s.line)}</p><div style="margin-top:14px">${pic(s,1)}</div><p class="small" style="margin-top:6px">이해를 돕는 예시 화면입니다. 실제 화면과 다를 수 있습니다.</p><h3>사용 순서(예시)</h3><ol>${STEPS[n-1].map(x=>`<li>${e(x)}</li>`).join('')}</ol><dl class="meta"><dt>대상</dt><dd>${e(s.who||'정해지면 알려 드립니다')}</dd><dt>문의처</dt><dd>${e(s.contact||'정해지면 알려 드립니다')}</dd></dl><div class="acts"><button class="btn" id="open"${after?'':' disabled'}>${after?'서비스 열기':'준비 중'}</button><button class="btn g" id="x">닫기</button></div><p id="go" class="small" role="status"></p>`;
+$('x').onclick=()=>d.close();$('open').onclick=()=>{$('go').textContent='서비스가 열리면 이 버튼으로 '+s.no+'조 서비스로 이동합니다. 지금은 미리보기라 이동하지 않습니다.'};if(!d.open)d.showModal();d.scrollTop=0};
+const route=()=>{const m=/^#team-(\d)$/.exec(location.hash);m?show(+m[1]):d.open&&d.close()};
+$('grid').onclick=ev=>{const b=ev.target.closest('.card');if(b)location.hash='team-'+b.dataset.n};
+d.addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+d.onclick=ev=>{if(ev.target===d)d.close()};
+$('m-after').onclick=()=>{after=true;draw()};$('m-now').onclick=()=>{after=false;draw()};
+addEventListener('hashchange',route);draw();route();
+}</script></body></html>
